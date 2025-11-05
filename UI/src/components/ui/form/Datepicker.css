@@ -1,0 +1,41 @@
+.flatpickr-current-month {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+}
+
+.flatpickr-current-month input.cur-year {
+  width: 4.5ch;
+  text-align: center;
+  font-weight: 400;
+  border: none;
+  background: transparent;
+  appearance: textfield; /* Removes spinner on number input */
+  padding: 0;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Remove the up/down arrows on number input for all browsers */
+.flatpickr-current-month input.cur-year::-webkit-outer-spin-button,
+.flatpickr-current-month input.cur-year::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* .flatpickr-current-month input.cur-year[type="number"] {
+  -moz-appearance: textfield;
+} */
+
+/* Adjust alignment of the month select dropdown */
+.flatpickr-current-month .flatpickr-monthDropdown-months {
+  padding: 0 0.25rem;
+  font-weight: 400;
+  height: auto;
+  line-height: 1.5;
+  font-size: 1rem;
+}
+  

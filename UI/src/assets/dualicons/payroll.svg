@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="12" y="8" width="40" height="48" rx="6" ry="6" fill="#d0e7ff" stroke="#1a73e8" stroke-width="2"></rect>
+  <line x1="20" y1="20" x2="44" y2="20" stroke="#1a73e8" stroke-width="3"></line>
+  <line x1="20" y1="28" x2="44" y2="28" stroke="#4a90e2" stroke-width="3"></line>
+  <line x1="20" y1="36" x2="44" y2="36" stroke="#4a90e2" stroke-width="3"></line>
+  <line x1="20" y1="44" x2="44" y2="44" stroke="#1a73e8" stroke-width="3"></line>
+
+  <!-- Big font size but scaled down -->
+  <text x="32" y="32" font-family="Arial" font-size="40" fill="#003366" text-anchor="middle" dominant-baseline="middle" font-weight="bold" transform="scale(0.7) translate(13, 22)">
+    ₹
+  </text>
+</svg>

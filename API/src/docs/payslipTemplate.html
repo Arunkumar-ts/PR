@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="style" href="https://mehainfotech.com/assets/css/bootstrap.min.css">
+    <style>
+        body { 
+            font-family: Arial, sans-serif;
+             font-size: large;
+        }
+        .container { 
+            margin: 30px 30px 30px 30px;
+            padding: 20px 20px 20px 20px;
+            max-height: 1500px;
+            }
+        .header { 
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+        .company-logo { width: 500px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #000; padding: 8px; text-align: left; }
+        .bold { font-weight: bold; }
+        .right { text-align: right; }
+        #divTitle{
+            background-color: blue;
+           padding: 0.5px;
+        }
+        #divTitle p {
+  color: #fff;
+  text-align: center;
+  font-weight: bold;
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <table style="width: 100%; border: 2px solid #0077A2; border-collapse: collapse;">
+             <tr>
+                <td colspan="2" style="border-right: none; vertical-align: top; text-align: left; padding: 10px;">
+                    <img style="vertical-align: top;"  src="https://mehainfotech.com/assets/img/mehacolorlogo.png" class="company-logo">
+                </td>
+                <td colspan="2" style="border-left: none;">
+                <div style="text-align: right;">
+                <p class="bold">Meha InfoTech</p>
+                <p><b>Contact Address:</b></p>
+                 <p> 40/10 A Ground Floor,Powerhouse Road,</p>
+                <p>  Crime Branch, Madurai 625 001</p>
+                <p><i>GSTIN: 33AABCU6103G1ZS</i></p>
+              </div>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="4" style="background-color: #0a6a8a;color: #fff;text-align: center;">
+                    <strong> MEHA INFOTECH </strong> 
+                </td>
+            </tr>
+            <tr>
+                <td  colspan="4" style="text-align: center;"> 
+                    <b><i>PaySlip For the Month of {{wageMonth}}</i></b>
+                </td>
+            </tr>
+            <tr>
+                <td>Employee Name:</td>
+                <td><b>{{employeeName}}</b></td>
+                <td>Date of Joining:</td>
+                <td class="right bold">{{dateOfJoin}}</td>
+            </tr>
+            <tr>
+                <td>Employee Code:</td>
+                <td><b>{{employeeCode}}</b></td>
+                <td>Total Workdays:</td>
+                <td class="right bold">{{totalWorkingDay}}</td>
+            </tr>
+            <tr>
+                <td>Designation:</td>
+                <td><b>{{designation}}</b></td>
+                <td>Leave Taken:</td>
+                <td class="right bold">{{totalLeaveTaken}}</td>
+            </tr>
+            <tr>
+                <td>PAN Number:</td>
+                <td><b>{{pan}}</b></td>
+                <td>LOP:</td>
+                <td class="right bold">{{lopCount}}</td>
+            </tr>
+               <tr>
+                <td>Bank Account Number:</td>
+                <td><b>{{accountNumber}}</b></td>
+                <td>Net Worked Days:</td>
+                <td class="right bold">{{employeeWorkingDay}}</td>
+            </tr>
+               <tr>
+                <td>UAN Number:</td>
+                <td><b>{{uan}}</b></td>
+                <td>ESI Number:</td>
+                <td class="right bold">{{esi}}</td>
+            </tr>
+            <tr style="background-color: #0a6a8a;color: #fff;">
+                <th style="text-align: center;">Earnings</th>
+                <th class="right">Amount (Rs.)</th>
+                <th style="text-align: center;">Deductions</th>
+                <th class="right">Amount (Rs.)</th>
+            </tr>
+            <tr>
+                <td>Basic Salary:</td>
+                <td class="right bold">{{basicSalary}}</td>
+                <td>TDS:</td>
+                <td class="right bold">0.00</td>
+            </tr>
+             <tr>
+                <td>HRA:</td>
+                <td class="right bold">0.00</td>
+                <td>PF:</td>
+                <td class="right bold">0.00</td>
+            </tr>
+             <tr>
+                <td>Conveyance:</td>
+                <td class="right bold">0.00</td>
+                <td>ESI</td>
+                <td class="right bold">0.00</td>
+            </tr>
+             <tr>
+                <td>Uniform Allowance:</td>
+                <td class="right bold">0.00</td>
+                <td>Professional Tax:</td>
+                <td class="right bold">0.00</td>
+            </tr>
+                <tr>
+                <td>Washing Allowance:</td>
+                <td class="right bold">0.00</td>
+                <td>LOP:</td>
+                <td class="right bold">0.00</td>
+            </tr>
+             <tr>
+                <td>Efficiency Allowance:</td>
+                <td class="right bold">0.00</td>
+                <td>Voluntary PF:</td>
+                <td class="right bold">0.00</td>
+            </tr>
+            <tr>
+                <td><b>Gross Earnings:</b></td>
+                <td class="right"><b>{{grossSalary}}</b></td>
+                <td><b>Gross Deductions:</b></td>
+                <td class="right"><b>{{totalDeduction}}</b></td>
+            </tr>
+            <tr>
+                <td colspan="2"></td>
+                <td><b>Net Salary:</b></td>
+                <td class="right"><b>{{netSalary}}</b></td>
+            </tr>
+            <tr style="height:500px;">
+                <td colspan="4" style="vertical-align: bottom; padding: 10px;">
+<p style="text-align: center;"><i>This is computer generated payslip. Hence, no signature is required</i></p>
+                </td>
+            </tr>
+        </table>
+    </div>
+</body>
+</html>

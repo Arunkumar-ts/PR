@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE "Designation" ALTER COLUMN "CreatedOn" SET DEFAULT CURRENT_TIMESTAMP;

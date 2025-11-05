@@ -1,0 +1,120 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../../node_modules/.prisma/client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Designation {
+  DesignationId BigInt  @id @default(autoincrement())
+  Designation   String  @db.VarChar(100)
+  CreatedBy     BigInt
+  CreatedOn     DateTime @default(now())
+  ModifiedBy    BigInt?
+  ModifiedOn    DateTime?
+  IsActive      Boolean @default(true)
+  IsDeleted     Boolean @default(false)
+  employees     Employee[]   @relation("DesignationToEmployee")
+}
+
+model LeaveType {
+  LeaveTypeId     BigInt   @id @default(autoincrement())
+  LeaveTypeName   String   @db.VarChar(150)
+  TotalProvided   Int
+  AllowedPerMonth Int
+  CreatedBy       BigInt   
+  CreatedOn       DateTime @default(now())
+  ModifiedBy      BigInt? 
+  ModifiedOn      DateTime?
+  IsActive        Boolean  @default(true)
+  IsDeleted       Boolean  @default(false)
+  AccountYearId   BigInt   
+  LeaveRequests   LeaveRequest[]  
+}
+
+model Holiday{
+  HolidayId    BigInt @id @default(autoincrement())
+  HolidayName  String @db.VarChar(255)
+  HolidayDate  DateTime
+  CreatedBy    BigInt
+  CreatedOn    DateTime @default(now())
+  ModifiedBy   BigInt?
+  ModifiedOn   DateTime?
+  IsDelete     Boolean @default(false)
+  IsOptional   Boolean 
+}
+
+model LeaveSubType {
+  LeaveSubTypeID   BigInt   @id @default(autoincrement())         
+  LeaveSubTypeName String   @db.VarChar(100)                         
+  DaysToReduced    Decimal  @db.Decimal(5, 2) 
+  LeaveRequests    LeaveRequest[]                                                               
+}
+model Session {
+  SessionId       BigInt   @id @default(autoincrement())
+  Name            String   @db.VarChar(100)
+  LeaveRequests   LeaveRequest[]
+}
+
+model Employee {
+  EmployeeId     BigInt @id @default(autoincrement())
+  EmployeeCode   String @db.VarChar(255)
+  EmployeeName   String @db.VarChar(255)
+  DateOfBirth    DateTime
+  DateOfJoin     DateTime
+  PersonalEmail  String @db.VarChar(255)
+  MobileNo       BigInt
+  Salary         Decimal @db.Decimal(10, 2)
+  DesignationId  BigInt 
+  designation    Designation  @relation("DesignationToEmployee", fields: [DesignationId], references: [DesignationId])
+  CreatedBy      BigInt
+  CreatedOn      DateTime @default(now())
+  ModifiedBy     BigInt?
+  ModifiedOn     DateTime?
+  IsDelete       Boolean @default(false)
+  payslip        Payslip[]
+  LeaveRequests  LeaveRequest[]
+}
+
+model LeaveRequest {
+  LeaveRequestID   Int            @id @default(autoincrement())
+  EmployeeID       BigInt
+  DateOfLeave      DateTime
+  LeaveTypeId      BigInt     
+  LeaveSubTypeId   BigInt    
+  Notes            String  
+  IsDeleted        Boolean        @default(false)
+  CreatedBy        Int
+  CreatedOn        DateTime       @default(now())
+  ModifiedBy       Int?
+  ModifiedOn       DateTime?
+  LeaveSessionId   BigInt?
+  LeaveType        LeaveType      @relation(fields: [LeaveTypeId], references: [LeaveTypeId])
+  LeaveSubType     LeaveSubType   @relation(fields: [LeaveSubTypeId], references: [LeaveSubTypeID])
+  Employee         Employee       @relation(fields: [EmployeeID], references: [EmployeeId])
+  Session          Session?       @relation(fields: [LeaveSessionId], references: [SessionId])
+}
+
+model Payslip {
+  PayslipId            String    @id @default(uuid()) @db.Uuid
+  EmployeeId           BigInt
+  SalaryDate           DateTime
+  WageMonth            String    @db.VarChar(20)
+  TotalWorkingDay      Int
+  TotalLeaveTaken      Decimal   @db.Decimal(10, 2)
+  LOPCount             Decimal   @db.Decimal(10, 2)
+  EmployeeWorkingDay   Decimal   @db.Decimal(10, 2)
+  BasicSalary          Decimal   @db.Decimal(10, 2)
+  LOPAmount            Decimal   @db.Decimal(10, 2)
+  GrossSalary          Decimal   @db.Decimal(10, 2)
+  TotalDeduction       Decimal   @db.Decimal(10, 2)
+  NetSalary            Decimal   @db.Decimal(10, 2)
+  PayslipStatus        String    @db.VarChar(100) @default("Pending")
+  CreatedOn            DateTime  @default(now())
+  IsDelete             Boolean   @default(false)
+  employee             Employee  @relation(fields: [EmployeeId], references: [EmployeeId])
+}
+

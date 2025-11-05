@@ -1,0 +1,19 @@
+.fc-button-primary{
+    background-color:#3366ff !important;
+    border:none !important;
+}
+
+.fc-button:focus{
+    background-color: #0040ff !important;
+}
+
+
+.standard-holiday{
+   background-color:   #0dcd94;
+   border-radius: 7px;
+}
+
+.selective-holiday{
+   background-color:   #fe7f00;
+   border-radius: 7px;
+}

@@ -1,0 +1,112 @@
+# Docker
+# Build a Docker image
+# https://docs.microsoft.com/azure/devops/pipelines/languages/docker
+
+trigger:
+- dev-integration
+
+pr:
+- dev-integration
+
+resources:
+- repo: self
+
+stages:
+# -------------------------------
+# Build Stage
+# -------------------------------
+- stage: Build
+  displayName: Build and Push Docker Image
+  jobs:
+  - job: Build
+    displayName: Build and Push Docker Image
+    pool: 'ufours-oracle-cloud-pool'
+
+    steps:
+    - task: Npm@1
+      inputs:
+        command: 'custom'
+        workingDir: '.'
+        customCommand: 'install --legacy-peer-deps'
+      displayName: Restoring dependencies
+
+    - task: Npm@1
+      inputs:
+        command: 'custom'
+        workingDir: '.'
+        customCommand: 'run prisma:migrate'
+      displayName: Running Prisma Migration
+
+    - task: Npm@1
+      inputs:
+        command: 'custom'
+        workingDir: '.'
+        customCommand: 'run build'
+      displayName: Packaging application
+
+    # Step 1: Generate Docker tag dynamically using Bash
+    - script: |
+        TAG="dev-$(date +%Y%m%d)-$(Build.BuildId)"
+        echo "Generated tag: $TAG"
+        echo "##vso[task.setvariable variable=DOCKER_TAG;isOutput=true]$TAG"
+        echo "##vso[task.setvariable variable=DOCKER_TAG]$TAG"
+      name: SetTag
+      displayName: Generate Docker Tag
+
+    # Step 2: Build Docker image
+    - task: Docker@2
+      displayName: Build Docker image
+      inputs:
+        command: build
+        repository: $(imageRepository)/$(appName)
+        dockerfile: '$(Build.SourcesDirectory)/Dockerfile'
+        tags: |
+          latest
+          $(DOCKER_TAG)
+
+    # Step 3: Tag image for private registry
+    - script: |
+        LOCAL_IMAGE_NAME="$(imageRepository)/$(appName)"
+        REMOTE_IMAGE_NAME="$(registryHost)/$(imageRepository)/$(appName)"
+        echo "Tagging $LOCAL_IMAGE_NAME as $REMOTE_IMAGE_NAME and latest, $(DOCKER_TAG)"
+        docker tag "$LOCAL_IMAGE_NAME:$(DOCKER_TAG)" "$REMOTE_IMAGE_NAME:$(DOCKER_TAG)"
+        docker tag "$LOCAL_IMAGE_NAME:latest" "$REMOTE_IMAGE_NAME:latest"
+      displayName: Tag Docker image for registry
+
+    # Step 4: Push image
+    - script: |
+        REMOTE_IMAGE_NAME="$(registryHost)/$(imageRepository)/$(appName)"
+        echo "Pushing $REMOTE_IMAGE_NAME"
+        docker push "$REMOTE_IMAGE_NAME:$(DOCKER_TAG)"
+        docker push "$REMOTE_IMAGE_NAME:latest"
+      displayName: Push Docker image
+
+# -------------------------------
+# Deploy Stage
+# -------------------------------
+- stage: Deploy
+  displayName: Deploy Docker Image to Container
+  dependsOn: Build
+  jobs:
+  - job: Deploy
+    displayName: Run Container from Image
+    pool: 'ufours-oracle-cloud-pool'
+    steps:
+    - script: |
+        IMAGE="$(registryHost)/$(imageRepository)/$(appName)"
+        echo "Pulling Docker image $IMAGE"
+        docker pull "$IMAGE"
+      displayName: Pull Latest Image from Registry
+
+    - script: |
+        CONTAINER_NAME="dev-mehapayroll-api"
+        IMAGE="$(registryHost)/$(imageRepository)/$(appName)"
+
+        echo "Stopping and removing old container (if exists)"
+        docker stop $CONTAINER_NAME || true
+        docker rm $CONTAINER_NAME || true
+
+        echo "Running new container"
+        docker run -d --name $CONTAINER_NAME -p 8880:8880 "$IMAGE"
+      displayName: Run Docker Container
+
